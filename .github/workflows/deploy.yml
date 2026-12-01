@@ -2,7 +2,8 @@ name: Build and deploy site
 
 # Runs on every push to main, including saves from the admin page.
 # It rebuilds the pages from data/, checks links and images, tests the admin
-# service, then publishes to GitHub Pages.
+# service, then publishes to GitHub Pages. Cloudflare Pages builds the same repo with
+# python3 tools/build_site.py && python3 tools/package_site.py (output folder _site).
 # Needs: Settings > Pages > Build and deployment > Source = "GitHub Actions".
 
 on:
@@ -40,11 +41,12 @@ jobs:
           node --test admin/test/worker.test.mjs
       - name: Collect the public files
         run: |
-          mkdir _site
-          rsync -a --exclude '.git*' --exclude '.github' --exclude 'admin' --exclude 'tools' --exclude 'docs' --exclude '_site' ./ _site/
+          python3 tools/package_site.py
+          # When data/site.json has "redirect_to", GitHub Pages only sends visitors to that address.
+          if [ -d _redirect ]; then echo "PAGES_DIR=_redirect" >> "$GITHUB_ENV"; else echo "PAGES_DIR=_site" >> "$GITHUB_ENV"; fi
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: ${{ env.PAGES_DIR }}
 
   deploy:
     needs: build
