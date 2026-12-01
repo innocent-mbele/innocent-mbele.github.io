@@ -4,7 +4,7 @@
   "tagline": "",
   "intro": "I’m passionate about technology, infrastructure and solving practical problems. My interests include telecoms, networking, cloud computing, linux, cybersecurity and web technologies.\n\nThis portfolio showcases projects and technical experiments I’ve undertaken to grow my skills, explore new technologies and demonstrate what I can do. Feel free to explore my work.",
   "footer": "The projects on this site come from my personal GitHub repositories. I practised and compiled them for my own skills development.",
-  "base_url": "https://innocent-mbele.github.io",
+  "base_url": "https://innocent-mbele.pages.dev",
   "github_user": "innocent-mbele",
   "admin_url": "https://inno-admin.mbeleinnocent.workers.dev/inno",
   "web3forms_access_key": "67926825-6000-4afe-a029-0f190bba9b0e",
@@ -42,5 +42,6 @@
       "name": "network-infrastructure-and-automation",
       "description": "Python network automation against a Cisco router."
     }
-  ]
+  ],
+  "redirect_to": "https://innocent-mbele.pages.dev"
 }

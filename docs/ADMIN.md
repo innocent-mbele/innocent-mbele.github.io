@@ -1,6 +1,6 @@
 # Admin page: setup and use
 
-The website has a private admin page. You open it at **innocent-mbele.github.io/inno**. It sends you to the admin service, where you sign in with Microsoft and can change:
+The website has a private admin page. You open it at **innocent-mbele.pages.dev/inno**. It sends you to the admin service, where you sign in with Microsoft and can change:
 
 - your introduction, tagline, footer text and profile photo (upload, crop, shape, size and which part stays in view)
 - your links (GitHub, LinkedIn or any other)
@@ -155,7 +155,7 @@ $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create
 
 5. Open `https://inno-admin.<your-subdomain>.workers.dev/inno` and sign in.
 
-## 4. Point innocent-mbele.github.io/inno to it
+## 4. Point innocent-mbele.pages.dev/inno to it
 
 In the admin, open **Settings** → **Admin address**, enter `https://inno-admin.<your-subdomain>.workers.dev/inno` and press **Publish changes**. From then on innocent-mbele.github.io/inno takes you there.
 
@@ -196,3 +196,11 @@ Setup, once:
 
 Without the `STATS` binding the site works normally and the Visitors tab says counting is not connected.
 To stop counting your own visits, open the site once with `?notrack=1` in each browser you use (`?notrack=0` turns it back on).
+
+## Hosting
+
+The site is built and served by **Cloudflare Pages** (project `innocent-mbele`, https://innocent-mbele.pages.dev), from this repository's `main` branch:
+- Build command: `python3 tools/build_site.py && python3 tools/package_site.py`
+- Build output directory: `_site`
+
+GitHub Pages (https://innocent-mbele.github.io) now only redirects: because `data/site.json` has `redirect_to`, the GitHub Actions workflow publishes a small copy where every page sends visitors to the same page on Cloudflare. Remove `redirect_to` to publish the full site on GitHub Pages again.

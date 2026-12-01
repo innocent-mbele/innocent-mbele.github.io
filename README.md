@@ -1,6 +1,6 @@
-# innocent-mbele.github.io
+# innocent-mbele.github.io (portfolio source)
 
-Source for **https://innocent-mbele.github.io**, my project portfolio.
+Source for my project portfolio at **https://innocent-mbele.pages.dev** (Cloudflare Pages). The old address https://innocent-mbele.github.io sends visitors there.
 
 The site is plain HTML, CSS and JavaScript on GitHub Pages. The pages are generated from two data files by a small Python script. GitHub Actions rebuilds and publishes the site on every push to `main`. A private admin page lets me edit the content without touching code.
 
@@ -23,7 +23,7 @@ The home page is one long page: introduction, my projects with area filters, the
 
 ## Editing content
 
-**Admin page:** open https://innocent-mbele.github.io/inno, sign in with Microsoft and press **Publish changes** when done. Setup is in [docs/ADMIN.md](docs/ADMIN.md).
+**Admin page:** open https://innocent-mbele.pages.dev/inno, sign in with Microsoft and press **Publish changes** when done. Setup is in [docs/ADMIN.md](docs/ADMIN.md).
 
 **By hand:** edit `data/site.json` or `data/projects.json`, then:
 ```powershell

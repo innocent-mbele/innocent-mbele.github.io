@@ -1,7 +1,7 @@
 "use strict";
 (function () {
   var API = "/inno/api";
-  var SITE_URL = "https://innocent-mbele.github.io";
+  var SITE_URL = "https://innocent-mbele.pages.dev";
   var state = { head: null, site: null, projects: null, original: "", uploads: {}, selected: 0 };
 
   // ---------------------------------------------------------------- helpers
@@ -377,7 +377,7 @@
       rowTable(d.categories, [["id", "Id", 60, true], ["label", "Name", 60, true]], function () { return { id: "new-area-" + rand(), label: "New area" }; }, renderSettings, 20),
       h("h2", { style: "margin-top:24px", text: "Site settings" }),
       field("Contact form key (Web3Forms)", s.web3forms_access_key, function (v) { s.web3forms_access_key = v.trim(); }, { max: 64, hint: "From web3forms.com. Until this is set, the contact form tells visitors it is not connected." }),
-      field("Admin address", s.admin_url, function (v) { s.admin_url = v.trim(); }, { max: 500, hint: "Where innocent-mbele.github.io/inno sends you, for example https://inno-admin.yourname.workers.dev/inno" }),
+      field("Admin address", s.admin_url, function (v) { s.admin_url = v.trim(); }, { max: 500, hint: "Where innocent-mbele.pages.dev/inno sends you, for example https://inno-admin.yourname.workers.dev/inno" }),
       field("Site address", s.base_url, function (v) { s.base_url = v.trim(); }, { max: 500 }),
       field("GitHub user name", s.github_user, function (v) { s.github_user = v.trim(); }, { max: 60 })
     );

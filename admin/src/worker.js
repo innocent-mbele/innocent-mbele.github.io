@@ -1,4 +1,4 @@
-// Admin service for innocent-mbele.github.io, running as a Cloudflare Worker.
+// Admin service for the portfolio site (innocent-mbele.pages.dev), running as a Cloudflare Worker.
 //
 // Everything lives under /inno:
 //   GET  /inno                 admin page (HTML, CSS and JS bundled into this file)
@@ -51,7 +51,7 @@ const SECURITY_HEADERS = {
 };
 
 function siteOrigin(env) {
-  try { return new URL(env.SITE_URL || "https://innocent-mbele.github.io").origin; } catch { return "https://innocent-mbele.github.io"; }
+  try { return new URL(env.SITE_URL || "https://innocent-mbele.pages.dev").origin; } catch { return "https://innocent-mbele.pages.dev"; }
 }
 
 function csp(env) {
@@ -626,6 +626,7 @@ async function publish(request, env, user) {
 // database bound as STATS (free plan). Without that binding the beacon is accepted and ignored.
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
+const OLD_SITE_ORIGIN = "https://innocent-mbele.github.io"; // the site's first address, now redirects
 const BOT_RE = /bot|crawl|spider|slurp|preview|headless|lighthouse|monitor|curl|wget|python|httpclient/i;
 const statsReady = new WeakMap(); // tables are created once per database per Worker instance
 
@@ -643,7 +644,7 @@ function ensureStats(db) {
 
 async function recordHit(request, env) {
   const done = new Response(null, { status: 204, headers: { "Access-Control-Allow-Origin": siteOrigin(env), "Cache-Control": "no-store" } });
-  if (request.headers.get("Origin") !== siteOrigin(env)) return done;
+  if (![siteOrigin(env), OLD_SITE_ORIGIN].includes(request.headers.get("Origin"))) return done;
   if (BOT_RE.test(request.headers.get("User-Agent") || "")) return done;
   if (!env.STATS) return done;
   const text = await request.text();

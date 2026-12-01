@@ -368,3 +368,11 @@ test("the signed-in admin sees totals; others do not", async () => {
   assert.deepEqual(st.projects, [{ slug: "linux-dns-server", n: 1 }]);
   assert.match(st.since, /^\d{4}-\d{2}-\d{2}$/);
 });
+
+test("visits from the Cloudflare address and the old GitHub address are both counted", async () => {
+  const db = fakeD1(); const e = { ...env, STATS: db };
+  await hit(e, { visit: true }, { origin: "https://innocent-mbele.pages.dev" });
+  await hit(e, { visit: true }, { origin: "https://innocent-mbele.github.io" });
+  await hit(e, { visit: true }, { origin: "https://innocent-mbele.pages.dev.evil.example" });
+  assert.equal(db.tables.visits.get("AE"), 2);
+});
